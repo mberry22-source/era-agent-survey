@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent AI Practices and Support Survey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1B2B4B;
+    --navy-soft: #2C3E63;
+    --gold: #B8972A;
+    --gold-soft: #D4B85A;
+    --cream: #FAF7F0;
+    --card: #FFFFFF;
+    --line: #E4DFD3;
+    --muted: #7A7568;
+    --danger: #A6432F;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--navy);
+    font-family: 'DM Sans', -apple-system, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+
+  /* ---------- Header / progress ---------- */
+  .masthead {
+    text-align: center;
+    padding: 8px 0 20px;
+  }
+
+  .masthead .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .masthead h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 600;
+    margin: 0 0 6px;
+    color: var(--navy);
+    letter-spacing: -0.01em;
+  }
+
+  .masthead p {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .progress-rail {
+    height: 3px;
+    background: var(--line);
+    border-radius: 2px;
+    margin: 24px 0 6px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-soft), var(--gold));
+    border-radius: 2px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+  }
+
+  /* ---------- Card ---------- */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 36px 32px;
+    margin-top: 20px;
+    box-shadow: 0 1px 2px rgba(27,43,75,0.04);
+  }
+
+  @media (max-width: 560px) {
+    .card { padding: 26px 20px; }
+    .masthead h1 { font-size: 24px; }
+  }
+
+  .section-tag {
+    display: inline-block;
+    background: var(--navy);
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+
+  .section-intro {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    margin: 12px 0 28px;
+    line-height: 1.6;
+  }
+
+  /* ---------- Question ---------- */
+  .question {
+    margin-bottom: 30px;
+    padding-bottom: 26px;
+    border-bottom: 1px solid var(--line);
+  }
+  .question:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .q-num {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+
+  .q-text {
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 4px;
+    line-height: 1.45;
+  }
+
+  .q-hint {
+    font-size: 12px;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+
+  .q-note {
+    background: #F5F1E6;
+    border-left: 3px solid var(--gold);
+    padding: 10px 14px;
+    font-size: 12.5px;
+    color: var(--navy-soft);
+    margin-bottom: 14px;
+    border-radius: 0 4px 4px 0;
+    line-height: 1.5;
+  }
+
+  .options { display: flex; flex-direction: column; gap: 2px; }
+
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .option:hover { background: #FAF8F2; }
+
+  .option input[type="radio"],
+  .option input[type="checkbox"] {
+    margin-top: 3px;
+    accent-color: var(--navy);
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .option label {
+    font-size: 14px;
+    color: var(--navy);
+    cursor: pointer;
+    line-height: 1.45;
+  }
+
+  .other-input {
+    margin-top: 6px;
+    margin-left: 27px;
+    width: calc(100% - 27px);
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13.5px;
+    color: var(--navy);
+    background: var(--cream);
+  }
+  .other-input:focus { outline: 2px solid var(--gold-soft); border-color: var(--gold); }
+
+  textarea.open-text {
+    width: 100%;
+    min-height: 120px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--navy);
+    background: var(--cream);
+    resize: vertical;
+  }
+  textarea.open-text:focus { outline: 2px solid var(--gold-soft); border-color: var(--gold); }
+
+  /* ---------- Nav buttons ---------- */
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 28px;
+    gap: 12px;
+  }
+
+  .btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 26px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.1s ease, opacity 0.15s ease;
+  }
+  .btn:active { transform: scale(0.98); }
+
+  .btn-primary {
+    background: var(--navy);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--navy-soft); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--navy);
+    border: 1px solid var(--line);
+  }
+  .btn-ghost:hover { background: #F5F1E6; }
+
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .btn-spacer { visibility: hidden; }
+
+  /* ---------- Welcome screen ---------- */
+  .welcome-card { text-align: center; }
+  .welcome-card .divider {
+    width: 60px; height: 2px; background: var(--gold);
+    margin: 18px auto 22px;
+  }
+  .welcome-card p {
+    font-size: 14.5px;
+    color: var(--navy-soft);
+    text-align: left;
+    margin: 0 0 14px;
+    line-height: 1.65;
+  }
+  .welcome-meta {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    margin: 24px 0 6px;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+  .welcome-meta strong { color: var(--navy); display: block; font-size: 18px; font-family: 'Playfair Display', serif; }
+
+  /* ---------- Thank you screen ---------- */
+  .done-card { text-align: center; padding: 56px 32px; }
+  .done-icon {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    margin: 0 auto 20px;
+  }
+  .done-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    margin: 0 0 10px;
+  }
+  .done-card p { color: var(--muted); font-size: 14px; max-width: 420px; margin: 0 auto; line-height: 1.6; }
+
+  .error-msg {
+    background: #FBEAE6;
+    border-left: 3px solid var(--danger);
+    color: var(--danger);
+    padding: 10px 14px;
+    border-radius: 0 4px 4px 0;
+    font-size: 13px;
+    margin-top: 16px;
+    display: none;
+  }
+
+  .footer-note {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 26px;
+    letter-spacing: 0.02em;
+  }
+
+  .required-star { color: var(--gold); margin-left: 3px; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="masthead">
+    <div class="eyebrow">Confidential &nbsp;&middot;&nbsp; Anonymous &nbsp;&middot;&nbsp; Aggregate Results Only</div>
+    <h1>Agent AI Practices &amp; Support Survey</h1>
+    <p>Prepared as part of a brokerage AI risk assessment</p>
+  </div>
+
+  <div id="progress-wrap" style="display:none;">
+    <div class="progress-rail"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-label">
+      <span id="progressText">Section 1 of 6</span>
+      <span id="progressPct">0%</span>
+    </div>
+  </div>
+
+  <div id="app"></div>
+
+  <div class="footer-note">Michael A. Berry &nbsp;&middot;&nbsp; AI Advisory Practice &nbsp;&middot;&nbsp; NYC &amp; Westchester</div>
+
+</div>
+
+<script>
+/* ============================================================
+   FORMSPREE ENDPOINT
+   ============================================================ */
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/xdarreoa";
+
+/* ============================================================
+   SURVEY DATA
+   ============================================================ */
+const SECTIONS = [
+  {
+    title: "Section 1: Your AI Usage Profile",
+    intro: "This section helps us understand how AI tools fit into your current workflow. There are no right or wrong answers.",
+    questions: [
+      {
+        id: "q1", type: "single",
+        text: "How often do you use AI tools in your real estate work?",
+        options: ["Daily","A few times a week","A few times a month","Rarely","Never"]
+      },
+      {
+        id: "q2", type: "multi",
+        text: "Which of the following tasks have you used AI for in the past 90 days?",
+        hint: "Select all that apply.",
+        options: [
+          "Writing or editing listing descriptions",
+          "Drafting client emails or messages",
+          "Summarizing inspection, appraisal, or other transaction reports",
+          "Creating social media posts or marketing content",
+          "Researching market data or comparable sales",
+          "Generating or editing listing photos or images",
+          "Organizing or comparing offers",
+          "Administrative tasks (checklists, timelines, follow-up reminders)",
+          "I have not used AI for any of these tasks"
+        ]
+      },
+      {
+        id: "q3", type: "single",
+        text: "Approximately how long have you been using AI tools in your real estate work?",
+        options: ["Less than 6 months","6 to 12 months","1 to 2 years","More than 2 years","I don't use AI tools"]
+      }
+    ]
+  },
+  {
+    title: "Section 2: Tools and Platforms",
+    intro: "This section asks about the specific AI tools you use and how you access them. Your answers help identify whether current tools meet brokerage security and compliance standards.",
+    questions: [
+      {
+        id: "q4", type: "multi",
+        text: "Which AI tools do you currently use for real estate work?",
+        hint: "Select all that apply.",
+        options: [
+          "ChatGPT (OpenAI)","Claude (Anthropic)","Google Gemini","Microsoft Copilot","Canva AI features",
+          "AI features built into my CRM or transaction management platform",
+          "AI features built into my MLS platform",
+          "A tool provided or recommended by my brokerage",
+          "Other (please specify)",
+          "I don't use any AI tools"
+        ]
+      },
+      {
+        id: "q5", type: "multi",
+        text: "How did you start using the AI tool(s) you currently use?",
+        hint: "Select all that apply.",
+        options: [
+          "My brokerage recommended or provided it",
+          "A colleague suggested it",
+          "I found it on my own",
+          "I saw it mentioned on social media or in an industry publication",
+          "I attended a training or webinar where it was demonstrated",
+          "Other (please specify)"
+        ]
+      },
+      {
+        id: "q6", type: "single",
+        text: "When you use AI tools for work, which best describes your account type?",
+        options: [
+          "I use a free personal account",
+          "I use a paid personal account I pay for myself",
+          "I use an account provided or paid for by my brokerage",
+          "I use AI features built into software the brokerage already provides",
+          "I'm not sure",
+          "I don't use AI tools"
+        ]
+      },
+      {
+        id: "q7", type: "single",
+        text: "Are you aware of any privacy or data settings available in the AI tools you use, such as options to turn off chat history or prevent your inputs from being used to train the AI model?",
+        options: [
+          "Yes, and I have adjusted these settings",
+          "Yes, but I haven't changed any settings",
+          "I've heard of this but I'm not sure how to find or change these settings",
+          "No, I wasn't aware these settings existed",
+          "I don't use AI tools"
+        ]
+      },
+      {
+        id: "q8", type: "single",
+        text: "Have you ever used an AI tool on a shared or public device, such as a shared office computer or a device belonging to someone outside your household?",
+        options: [
+          "Yes, regularly","Yes, occasionally",
+          "No, I only use AI on my personal or brokerage-issued devices",
+          "I'm not sure","I don't use AI tools"
+        ]
+      }
+    ]
+  },
+  {
+    title: "Section 3: AI Use in Transactions",
+    intro: "This section focuses on how AI tools are used during active real estate transactions. This section is most relevant if you use AI at least occasionally for transaction-related tasks. If you rarely or never use AI in transactions, you can move through it quickly.",
+    questions: [
+      {
+        id: "q9", type: "multi",
+        text: "Have you ever copied or pasted any of the following into an AI tool?",
+        hint: "Select all that apply.",
+        note: "Your responses are anonymous. This question helps us identify where guidance is most needed. There are no wrong answers.",
+        options: [
+          "A client's name or contact information",
+          "A client's financial details (income, pre-approval amount, loan terms)",
+          "Offer terms or contract language from an active transaction",
+          "An inspection report (full or partial)",
+          "An appraisal report (full or partial)",
+          "A settlement statement or closing document",
+          "Internal brokerage communications about a transaction",
+          "None of the above",
+          "I'm not sure"
+        ]
+      },
+      {
+        id: "q10", type: "single",
+        text: "When you use AI to help with transaction-related tasks, how do you typically handle client or property information in your prompts?",
+        options: [
+          "I use the actual client names, addresses, and details",
+          "I substitute generic placeholders (e.g., \"my buyer,\" \"the property at X\")",
+          "It depends on the task",
+          "I haven't thought about this before",
+          "I don't use AI for transaction tasks"
+        ]
+      },
+      {
+        id: "q11", type: "multi",
+        text: "Have you ever used AI to help summarize, interpret, or explain any of the following documents to a client or for your own understanding?",
+        hint: "Select all that apply.",
+        options: [
+          "Home inspection reports","Appraisal reports","Purchase contracts or addenda",
+          "Disclosure forms","Title or survey documents",
+          "I have not used AI to summarize or interpret transaction documents","I'm not sure"
+        ]
+      },
+      {
+        id: "q12", type: "single",
+        text: "After using AI to help with a transaction-related task, how often do you review and verify the AI output before acting on it or sharing it?",
+        options: ["Always","Usually","Sometimes","Rarely","I don't use AI for transaction tasks"]
+      },
+      {
+        id: "q13", type: "single",
+        text: "Before using AI-generated content in a transaction (such as a timeline, task list, contract summary, or client communication), do you typically get broker review or approval?",
+        options: [
+          "Yes, I always get broker review before using AI-generated content in a transaction",
+          "Sometimes, depending on the type of content",
+          "No, I handle the review myself before using it",
+          "I wasn't aware broker review was expected",
+          "I don't use AI for transaction tasks"
+        ]
+      },
+      {
+        id: "q14", type: "single",
+        text: "Has a client ever asked you whether AI was used in preparing documents, summaries, or communications related to their transaction?",
+        options: [
+          "Yes, and I disclosed that AI was used",
+          "Yes, but I did not disclose AI involvement",
+          "No, a client has never asked",
+          "I don't use AI in transactions"
+        ]
+      },
+      {
+        id: "q15", type: "single",
+        text: "In your opinion, what is the biggest risk of using AI in real estate transactions?",
+        hint: "Select one.",
+        options: [
+          "Sharing confidential client information with an AI platform",
+          "Relying on inaccurate or incomplete AI-generated summaries",
+          "Missing key contract terms or contingencies",
+          "Producing content that could be seen as legal advice",
+          "Not disclosing AI use to clients when expected",
+          "I don't see significant risks in using AI for transactions",
+          "I'm not sure"
+        ]
+      }
+    ]
+  },
+  {
+    title: "Section 4: Marketing and Advertising",
+    intro: "This section focuses on how AI tools are used to create marketing content, listing descriptions, and advertising materials.",
+    questions: [
+      {
+        id: "q16", type: "multi",
+        text: "Have you used AI to write or assist with any of the following marketing or advertising content in the past 90 days?",
+        hint: "Select all that apply.",
+        options: [
+          "Listing descriptions for the MLS",
+          "Property descriptions for your website or third-party platforms",
+          "Social media posts or captions",
+          "Email campaigns or newsletters",
+          "Paid advertising copy (Google, Facebook, Instagram, etc.)",
+          "Direct mail or print materials",
+          "Neighborhood or community descriptions",
+          "None of the above"
+        ]
+      },
+      {
+        id: "q17", type: "single",
+        text: "When you use AI to generate listing descriptions or marketing copy, how do you typically review the output before publishing?",
+        hint: "Select one.",
+        options: [
+          "I read it carefully and edit it myself before publishing",
+          "I do a quick read and publish if it looks good",
+          "I run it by my broker or manager before publishing",
+          "I publish it as generated with minimal review",
+          "I don't use AI for listing descriptions or marketing copy"
+        ]
+      },
+      {
+        id: "q18", type: "single",
+        text: "Have you ever reviewed AI-generated listing or marketing content specifically for fair housing compliance before publishing?",
+        options: [
+          "Yes, I always review for fair housing language before publishing",
+          "Sometimes, if something looks off",
+          "No, but I wasn't aware that was something to look for in AI-generated content",
+          "No, I rely on the AI tool to avoid problematic language",
+          "I don't use AI for listing or marketing content"
+        ]
+      },
+      {
+        id: "q19", type: "single",
+        text: "Are you aware that AI tools can generate language that may violate fair housing laws, even without any intention to discriminate?",
+        options: ["Yes, I am aware of this risk","I had some idea but wasn't fully aware","No, I wasn't aware of this","I'm not sure"]
+      },
+      {
+        id: "q20", type: "single",
+        text: "Have you used AI to generate or enhance any images used in listings or marketing materials?",
+        options: [
+          "Yes, including virtual staging",
+          "Yes, including photo enhancement or editing",
+          "Yes, including creating images from scratch",
+          "No, I haven't used AI for images",
+          "I'm not sure if the tools I use include AI image features"
+        ]
+      },
+      {
+        id: "q21", type: "single",
+        text: "When AI has been used to generate or enhance listing or marketing images, how do you handle disclosure?",
+        options: [
+          "I always include a disclosure such as \"virtually staged\" or \"digitally enhanced\"",
+          "I disclose sometimes, depending on how significantly the image was altered",
+          "I don't typically disclose AI image enhancement",
+          "I wasn't aware disclosure was expected or required",
+          "I haven't used AI for images"
+        ]
+      },
+      {
+        id: "q22", type: "single",
+        text: "Does your AI-generated marketing content consistently include required brokerage identification, such as your broker's name or license number where required by state law?",
+        options: [
+          "Yes, I always ensure required brokerage identification is included",
+          "Usually, but I don't always check AI-generated content specifically for this",
+          "I'm not sure what my state requires for advertising identification",
+          "No, I don't typically check for this in AI-generated content",
+          "I don't use AI for marketing content"
+        ]
+      },
+      {
+        id: "q23", type: "single",
+        text: "Has your brokerage provided any specific guidance on fair housing compliance for AI-generated marketing content?",
+        options: [
+          "Yes, I have received clear written guidance",
+          "Yes, it has been mentioned verbally but not in writing",
+          "No, this has not been addressed",
+          "I'm not sure",
+          "I don't use AI for marketing content"
+        ]
+      }
+    ]
+  },
+  {
+    title: "Section 5: Client Communication",
+    intro: "This section focuses on how AI tools are used in communications with clients and prospects.",
+    questions: [
+      {
+        id: "q24", type: "multi",
+        text: "Have you used AI to help draft or send any of the following types of client communications in the past 90 days?",
+        hint: "Select all that apply.",
+        options: [
+          "Initial outreach or lead response messages",
+          "Follow-up emails during an active transaction",
+          "Responses to client questions about the market or property values",
+          "Responses to client questions about contracts, disclosures, or legal terms",
+          "Automated text or email responses when you're unavailable",
+          "Offer or negotiation updates to clients",
+          "Post-closing follow-up messages",
+          "None of the above"
+        ]
+      },
+      {
+        id: "q25", type: "single",
+        text: "When you use AI to draft client communications, how do you handle the content before sending?",
+        options: [
+          "I always review and edit the message before sending",
+          "I usually review it but send with minimal changes if it looks right",
+          "I sometimes send AI-generated messages without significant review",
+          "I use automated AI responses that send without my review",
+          "I don't use AI for client communications"
+        ]
+      },
+      {
+        id: "q26", type: "multi",
+        text: "When drafting client communications with AI assistance, what information do you typically include in your prompt?",
+        hint: "Select all that apply.",
+        options: [
+          "General context about the situation without client-specific details",
+          "The client's name or contact information",
+          "Specific details about the client's financial situation",
+          "Specific details about an active transaction",
+          "Prior email or message history copied from your inbox",
+          "I use generic templates without client-specific details",
+          "I don't use AI for client communications"
+        ]
+      },
+      {
+        id: "q27", type: "single",
+        text: "Do you use any AI-powered chatbot or automated response tool on your website, social media profiles, or messaging platforms?",
+        options: [
+          "Yes, and it is clearly identified to users as an AI tool",
+          "Yes, but it is not identified as AI to users",
+          "No, I don't use AI chatbots or automated response tools",
+          "I'm not sure if the tools I use include AI chatbot features"
+        ]
+      },
+      {
+        id: "q28", type: "multi",
+        text: "If you use an AI chatbot or automated response tool, what types of questions does it respond to?",
+        hint: "Select all that apply.",
+        options: [
+          "General inquiries about your services",
+          "Questions about specific properties or listings",
+          "Questions about market conditions or property values",
+          "Questions about the buying or selling process",
+          "Questions about contracts, offers, or legal terms",
+          "Scheduling or appointment requests",
+          "I don't use AI chatbots or automated response tools"
+        ]
+      },
+      {
+        id: "q29", type: "single",
+        text: "Have you ever disclosed to a client that AI was used to help draft a communication sent to them?",
+        options: [
+          "Yes, I regularly disclose AI involvement in my communications",
+          "Yes, I have disclosed it occasionally when it seemed relevant",
+          "No, I haven't disclosed AI involvement in client communications",
+          "I wasn't aware disclosure might be expected or appropriate",
+          "I don't use AI for client communications"
+        ]
+      },
+      {
+        id: "q30", type: "single",
+        text: "Have you ever used AI to help respond to a client question about market value, pricing strategy, or whether they should accept or counter an offer?",
+        options: [
+          "Yes, and I reviewed the AI response carefully before sending",
+          "Yes, and I sent the response with minimal review",
+          "No, I handle pricing and negotiation advice myself without AI assistance",
+          "I wasn't aware this was an area where AI use might raise concerns",
+          "I don't use AI for client communications"
+        ]
+      },
+      {
+        id: "q31", type: "single",
+        text: "Have you ever received a client communication that you suspected was generated or significantly assisted by AI on the other party's side, such as from another agent, a buyer, or a seller?",
+        options: ["Yes, and it concerned me","Yes, but it didn't concern me","No, I haven't noticed this","I'm not sure"]
+      }
+    ]
+  },
+  {
+    title: "Section 6: Training and Policy Awareness",
+    intro: "This final section focuses on your awareness of brokerage guidance around AI use and any training you may have received. Everyone should complete this section regardless of how frequently you use AI tools.",
+    questions: [
+      {
+        id: "q32", type: "single",
+        text: "Are you aware of a written AI use policy at your brokerage?",
+        options: [
+          "Yes, I have read it",
+          "Yes, I am aware it exists but have not read it",
+          "I have heard it mentioned but I'm not sure if it exists in writing",
+          "No, I am not aware of any written AI policy at this brokerage",
+          "I'm not sure"
+        ]
+      },
+      {
+        id: "q33", type: "single",
+        text: "If a written AI policy exists at your brokerage, how did you first learn about it?",
+        hint: "Select one.",
+        options: [
+          "It was provided during onboarding",
+          "It was shared via email or an internal communication",
+          "It was covered in a team meeting or training session",
+          "A colleague mentioned it to me",
+          "I found it on my own",
+          "I don't believe a written policy exists",
+          "I'm not sure"
+        ]
+      },
+      {
+        id: "q34", type: "single",
+        text: "Has your brokerage provided any formal training on the use of AI tools in your real estate practice?",
+        options: [
+          "Yes, within the past six months",
+          "Yes, but more than six months ago",
+          "I attended an industry event or external course on AI, but not brokerage-provided training",
+          "No, I have not received any formal training on AI use",
+          "I'm not sure"
+        ]
+      },
+      {
+        id: "q35", type: "multi",
+        text: "Which of the following topics do you recall being covered in any AI training you have received?",
+        hint: "Select all that apply.",
+        options: [
+          "Which AI tools are approved for brokerage use",
+          "How to protect client data and confidential information when using AI",
+          "Fair housing compliance in AI-generated content",
+          "Disclosure requirements for AI-generated or AI-enhanced content",
+          "How to review and verify AI-generated content before use",
+          "Broker review and approval requirements for AI-generated content",
+          "How to recognize and avoid AI-related scams",
+          "I have not received any AI training",
+          "I don't recall the specific topics covered"
+        ]
+      },
+      {
+        id: "q36", type: "single",
+        text: "How confident do you feel in your ability to use AI tools in a way that complies with brokerage policy and applicable regulations?",
+        options: ["Very confident","Somewhat confident","Neutral","Somewhat uncertain","Very uncertain","I don't use AI tools so this doesn't apply to me"]
+      },
+      {
+        id: "q37", type: "multi",
+        text: "Which of the following would be most useful to you in your AI practice?",
+        hint: "Select up to three.",
+        options: [
+          "A clear list of which AI tools are approved for brokerage use",
+          "Written guidelines on what client information can and cannot be entered into AI tools",
+          "Training on fair housing compliance in AI-generated content",
+          "Guidance on when and how to disclose AI use to clients",
+          "Examples of compliant AI-generated listing descriptions and marketing content",
+          "A simple checklist to use before publishing or sending AI-generated content",
+          "Training on how to recognize AI-related scams",
+          "One-on-one guidance from my broker or manager",
+          "I don't feel I need additional support with AI use"
+        ]
+      },
+      {
+        id: "q38", type: "text",
+        text: "Is there anything else you would like to share about your experience using AI tools in your real estate practice, or any concerns you have that this survey did not address?",
+        hint: "Optional."
+      }
+    ]
+  }
+];
+
+/* ============================================================
+   STATE
+   ============================================================ */
+let currentSection = -1; // -1 = welcome screen
+const responses = {};
+const otherTexts = {};
+
+const app = document.getElementById('app');
+const progressWrap = document.getElementById('progress-wrap');
+const progressFill = document.getElementById('progressFill');
+const progressText = document.getElementById('progressText');
+const progressPct = document.getElementById('progressPct');
+
+function needsOtherInput(optionText) {
+  return /please specify/i.test(optionText);
+}
+
+function renderWelcome() {
+  progressWrap.style.display = 'none';
+  app.innerHTML = `
+    <div class="card welcome-card">
+      <div class="divider"></div>
+      <p>This survey is part of a confidential AI risk assessment being conducted on behalf of your brokerage. Its purpose is to understand how AI tools are currently being used across the office so leadership can provide better guidance, resources, and support.</p>
+      <p><strong>Your responses are completely anonymous.</strong> No individual answers will be shared with brokerage management. Results are presented only in aggregate.</p>
+      <p>There are no right or wrong answers. Honest responses produce the most useful findings and lead to the most meaningful support for you and your colleagues.</p>
+      <div class="welcome-meta">
+        <div><strong>38</strong>questions</div>
+        <div><strong>6</strong>sections</div>
+        <div><strong>~10</strong>minutes</div>
+      </div>
+      <div class="nav-row" style="justify-content:center; margin-top:30px;">
+        <button class="btn btn-primary" onclick="goToSection(0)">Begin Survey</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderSection(idx) {
+  currentSection = idx;
+  const section = SECTIONS[idx];
+  progressWrap.style.display = 'block';
+  const pct = Math.round(((idx) / SECTIONS.length) * 100);
+  progressFill.style.width = pct + '%';
+  progressText.textContent = `Section ${idx + 1} of ${SECTIONS.length}`;
+  progressPct.textContent = pct + '%';
+
+  let html = `<div class="card">
+    <div class="section-tag">${section.title}</div>
+    <div class="section-intro">${section.intro}</div>`;
+
+  section.questions.forEach((q, qi) => {
+    const qNumLabel = q.id.toUpperCase();
+    html += `<div class="question">
+      <div class="q-num">${qNumLabel}</div>
+      <div class="q-text">${q.text}</div>`;
+    if (q.hint) html += `<div class="q-hint">${q.hint}</div>`;
+    if (q.note) html += `<div class="q-note">${q.note}</div>`;
+
+    if (q.type === 'single') {
+      html += `<div class="options">`;
+      q.options.forEach((opt, oi) => {
+        const checked = responses[q.id] === opt ? 'checked' : '';
+        const inputId = `${q.id}_${oi}`;
+        html += `<div class="option" onclick="document.getElementById('${inputId}').click()">
+          <input type="radio" name="${q.id}" id="${inputId}" value="${escapeAttr(opt)}" ${checked}
+            onclick="event.stopPropagation(); setSingle('${q.id}','${escapeJs(opt)}')">
+          <label for="${inputId}" onclick="event.stopPropagation()">${opt}</label>
+        </div>`;
+        if (needsOtherInput(opt) && responses[q.id] === opt) {
+          html += `<input type="text" class="other-input" placeholder="Please specify"
+            value="${escapeAttr(otherTexts[q.id] || '')}"
+            oninput="setOther('${q.id}', this.value)">`;
+        }
+      });
+      html += `</div>`;
+    } else if (q.type === 'multi') {
+      html += `<div class="options">`;
+      q.options.forEach((opt, oi) => {
+        const arr = responses[q.id] || [];
+        const checked = arr.includes(opt) ? 'checked' : '';
+        const inputId = `${q.id}_${oi}`;
+        html += `<div class="option" onclick="document.getElementById('${inputId}').click()">
+          <input type="checkbox" id="${inputId}" value="${escapeAttr(opt)}" ${checked}
+            onclick="event.stopPropagation(); toggleMulti('${q.id}','${escapeJs(opt)}')">
+          <label for="${inputId}" onclick="event.stopPropagation()">${opt}</label>
+        </div>`;
+        if (needsOtherInput(opt) && arr.includes(opt)) {
+          html += `<input type="text" class="other-input" placeholder="Please specify"
+            value="${escapeAttr(otherTexts[q.id] || '')}"
+            oninput="setOther('${q.id}', this.value)">`;
+        }
+      });
+      html += `</div>`;
+    } else if (q.type === 'text') {
+      html += `<textarea class="open-text" placeholder="Type your response here (optional)"
+        oninput="setText('${q.id}', this.value)">${responses[q.id] || ''}</textarea>`;
+    }
+
+    html += `</div>`;
+  });
+
+  html += `
+    <div class="error-msg" id="errorMsg"></div>
+    <div class="nav-row">
+      ${idx > 0
+        ? `<button class="btn btn-ghost" onclick="goToSection(${idx - 1})">Back</button>`
+        : `<span class="btn-spacer btn">Back</span>`}
+      ${idx < SECTIONS.length - 1
+        ? `<button class="btn btn-primary" onclick="attemptNext(${idx})">Continue</button>`
+        : `<button class="btn btn-primary" id="submitBtn" onclick="submitSurvey()">Submit Survey</button>`}
+    </div>
+  </div>`;
+
+  app.innerHTML = html;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function escapeAttr(str) {
+  return String(str).replace(/"/g, '&quot;');
+}
+function escapeJs(str) {
+  return String(str).replace(/'/g, "\\'");
+}
+
+function setSingle(qid, value) {
+  responses[qid] = value;
+  renderSection(currentSection);
+}
+function toggleMulti(qid, value) {
+  if (!responses[qid]) responses[qid] = [];
+  const arr = responses[qid];
+  const i = arr.indexOf(value);
+  if (i >= 0) arr.splice(i, 1);
+  else arr.push(value);
+  renderSection(currentSection);
+}
+function setOther(qid, value) {
+  otherTexts[qid] = value;
+}
+function setText(qid, value) {
+  responses[qid] = value;
+}
+
+function goToSection(idx) {
+  renderSection(idx);
+}
+
+function attemptNext(idx) {
+  goToSection(idx + 1);
+}
+
+function formatResponsesForSubmit() {
+  const out = {};
+  SECTIONS.forEach(section => {
+    section.questions.forEach(q => {
+      let val = responses[q.id];
+      if (q.type === 'multi') {
+        val = (val || []).map(v => {
+          if (needsOtherInput(v) && otherTexts[q.id]) {
+            return `${v}: ${otherTexts[q.id]}`;
+          }
+          return v;
+        }).join('; ');
+      } else if (q.type === 'single') {
+        if (val && needsOtherInput(val) && otherTexts[q.id]) {
+          val = `${val}: ${otherTexts[q.id]}`;
+        }
+      }
+      out[`${q.id} - ${q.text}`] = val || '(no response)';
+    });
+  });
+  return out;
+}
+
+function submitSurvey() {
+  const btn = document.getElementById('submitBtn');
+  const errorBox = document.getElementById('errorMsg');
+  btn.disabled = true;
+  btn.textContent = 'Submitting...';
+  errorBox.style.display = 'none';
+
+  const payload = formatResponsesForSubmit();
+
+  fetch(FORMSPREE_ENDPOINT, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(payload)
+  })
+  .then(res => {
+    if (res.ok) {
+      renderThankYou();
+    } else {
+      throw new Error('Submission failed');
+    }
+  })
+  .catch(() => {
+    btn.disabled = false;
+    btn.textContent = 'Submit Survey';
+    errorBox.textContent = "We couldn't submit your response. Please check your connection and try again.";
+    errorBox.style.display = 'block';
+  });
+}
+
+function renderThankYou() {
+  progressFill.style.width = '100%';
+  progressText.textContent = 'Complete';
+  progressPct.textContent = '100%';
+  app.innerHTML = `
+    <div class="card done-card">
+      <div class="done-icon">&#10003;</div>
+      <h2>Thank you</h2>
+      <p>Your response has been submitted anonymously. Results will be used only in aggregate to strengthen AI practices and support across your brokerage.</p>
+    </div>
+  `;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+renderWelcome();
+</script>
+
+</body>
+</html>
